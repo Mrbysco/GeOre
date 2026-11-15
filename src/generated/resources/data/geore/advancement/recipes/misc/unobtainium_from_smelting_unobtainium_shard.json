@@ -12,7 +12,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:unobtainium_from_smelting_unobtainium_shard"
+        "recipes": "geore:unobtainium_from_smelting_unobtainium_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

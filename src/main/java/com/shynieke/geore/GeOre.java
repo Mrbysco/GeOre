@@ -22,7 +22,7 @@ public class GeOre {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public GeOre(IEventBus eventBus, Dist dist, ModContainer container) {
-		container.registerConfig(ModConfig.Type.COMMON, GeOreConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, GeOreConfig.commonSpec);
 		eventBus.register(GeOreConfig.class);
 
 		eventBus.addListener(this::setup);

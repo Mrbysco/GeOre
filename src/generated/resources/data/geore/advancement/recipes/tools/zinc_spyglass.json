@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:zinc_spyglass"
+        "recipes": "geore:zinc_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

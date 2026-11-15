@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:monazite_spyglass"
+        "recipes": "geore:monazite_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

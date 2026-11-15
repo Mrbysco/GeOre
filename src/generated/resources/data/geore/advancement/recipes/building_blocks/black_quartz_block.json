@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:black_quartz_block"
+        "recipes": "geore:black_quartz_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

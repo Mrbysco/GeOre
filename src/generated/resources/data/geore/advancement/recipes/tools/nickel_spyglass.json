@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:nickel_spyglass"
+        "recipes": "geore:nickel_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -12,7 +12,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:uranium_from_smelting_uranium_shard"
+        "recipes": "geore:uranium_from_smelting_uranium_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

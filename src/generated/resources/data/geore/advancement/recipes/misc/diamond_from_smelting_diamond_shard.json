@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:diamond_from_smelting_diamond_shard"
+        "recipes": "geore:diamond_from_smelting_diamond_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

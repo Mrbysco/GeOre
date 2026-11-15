@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:quartz_from_blasting_quartz_shard"
+        "recipes": "geore:quartz_from_blasting_quartz_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

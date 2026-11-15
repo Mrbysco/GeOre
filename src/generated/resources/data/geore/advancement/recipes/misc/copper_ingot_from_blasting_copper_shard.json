@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:copper_ingot_from_blasting_copper_shard"
+        "recipes": "geore:copper_ingot_from_blasting_copper_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

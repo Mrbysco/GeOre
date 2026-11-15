@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:lapis_lazuli_from_smelting_lapis_shard"
+        "recipes": "geore:lapis_lazuli_from_smelting_lapis_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -12,7 +12,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:uraninite_from_blasting_uraninite_shard"
+        "recipes": "geore:uraninite_from_blasting_uraninite_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -12,7 +12,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:topaz_from_smelting_topaz_shard"
+        "recipes": "geore:topaz_from_smelting_topaz_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

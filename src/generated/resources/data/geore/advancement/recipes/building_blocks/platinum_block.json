@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:platinum_block"
+        "recipes": "geore:platinum_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

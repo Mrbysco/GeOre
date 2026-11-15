@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:ruby_from_blasting_ruby_shard"
+        "recipes": "geore:ruby_from_blasting_ruby_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:lapis_spyglass"
+        "recipes": "geore:lapis_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

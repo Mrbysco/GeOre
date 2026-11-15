@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:emerald_spyglass"
+        "recipes": "geore:emerald_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

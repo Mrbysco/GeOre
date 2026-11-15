@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:monazite_block"
+        "recipes": "geore:monazite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:iron_tinted_glass"
+        "recipes": "geore:iron_tinted_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

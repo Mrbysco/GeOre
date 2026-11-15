@@ -62,7 +62,7 @@ public class BuddingGeoreBlock extends BuddingAmethystBlock {
 	@Override
 	public @Nullable PushReaction getPistonPushReaction(BlockState state) {
 		if (GeOreConfig.COMMON.disablePistonPushForBuddingGeOre.get()) {
-			return PushReaction.BLOCK;
+			return PushReaction.POPPED;
 		}
 		return super.getPistonPushReaction(state);
 	}

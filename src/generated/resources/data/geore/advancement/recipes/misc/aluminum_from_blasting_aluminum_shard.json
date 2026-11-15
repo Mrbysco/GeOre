@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:aluminum_from_blasting_aluminum_shard"
+        "recipes": "geore:aluminum_from_blasting_aluminum_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

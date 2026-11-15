@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:sapphire_block"
+        "recipes": "geore:sapphire_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

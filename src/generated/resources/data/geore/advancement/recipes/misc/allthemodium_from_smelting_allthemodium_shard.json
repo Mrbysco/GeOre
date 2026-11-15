@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:allthemodium_from_smelting_allthemodium_shard"
+        "recipes": "geore:allthemodium_from_smelting_allthemodium_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

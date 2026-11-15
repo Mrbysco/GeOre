@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:uraninite_block"
+        "recipes": "geore:uraninite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

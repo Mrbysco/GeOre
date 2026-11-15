@@ -31,51 +31,51 @@ public class GeOreItemTagsProvider extends ItemTagsProvider {
 	@SuppressWarnings("unchecked")
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		this.tag(ItemTags.COALS).add(GeOreRegistry.COAL_GEORE.getShard().get());
+		this.tag(ItemTags.COALS).add(GeOreRegistry.COAL_GEORE.getShard().key());
 
 		for (GeOreBlockReg reg : GeOreRegistry.getGeOres()) {
 			this.addGeore(reg);
 			this.addStorage(reg);
-			this.tag(Tags.Items.GLASS_BLOCKS_TINTED).add(reg.getTintedGlass().get().asItem());
-			this.tag(SPYGLASSES).add(reg.getSpyglass().get());
+			this.tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.item()).add(reg.getTintedGlass().get().asItem().builtInRegistryHolder().key());
+			this.tag(SPYGLASSES).add(reg.getSpyglass().key());
 		}
 
-		this.tag(Tags.Items.BUDDING_BLOCKS).addTag(GEORE_BUDDING);
-		this.tag(Tags.Items.BUDS).addTags(GEORE_SMALL_BUDS, GEORE_MEDIUM_BUDS, GEORE_LARGE_BUDS);
-		this.tag(Tags.Items.CLUSTERS).addTag(GEORE_CLUSTERS);
+		this.tag(Tags.BlockItems.BUDDING_BLOCKS.item()).addTag(GEORE_BUDDING);
+		this.tag(Tags.BlockItems.BUDS.item()).addTags(GEORE_SMALL_BUDS, GEORE_MEDIUM_BUDS, GEORE_LARGE_BUDS);
+		this.tag(Tags.BlockItems.CLUSTERS.item()).addTag(GEORE_CLUSTERS);
 	}
 
 	private void addStorage(GeOreBlockReg blockReg) {
 		TagKey<Item> itemTag = modTag("storage_blocks/" + "geore_" + blockReg.getName());
-		this.tag(itemTag).add(blockReg.getBlock().get().asItem());
+		this.tag(itemTag).add(blockReg.getBlock().get().asItem().builtInRegistryHolder().key());
 	}
 
 	private void addGeore(GeOreBlockReg blockReg) {
-		this.tag(GEORE_BUDDING).add(blockReg.getBudding().get().asItem());
+		this.tag(GEORE_BUDDING).add(blockReg.getBudding().get().asItem().builtInRegistryHolder().key());
 
 		TagKey<Item> smallBudsTag = modTag("geore_small_buds/" + blockReg.getName());
 		this.tag(GEORE_SMALL_BUDS).addTag(smallBudsTag);
-		this.tag(smallBudsTag).add(blockReg.getSmallBud().get().asItem());
+		this.tag(smallBudsTag).add(blockReg.getSmallBud().get().asItem().builtInRegistryHolder().key());
 
 		TagKey<Item> mediumBudsTag = modTag("geore_medium_buds/" + blockReg.getName());
 		this.tag(GEORE_MEDIUM_BUDS).addTag(mediumBudsTag);
-		this.tag(mediumBudsTag).add(blockReg.getMediumBud().get().asItem());
+		this.tag(mediumBudsTag).add(blockReg.getMediumBud().get().asItem().builtInRegistryHolder().key());
 
 		TagKey<Item> largeBudsTag = modTag("geore_large_buds/" + blockReg.getName());
 		this.tag(GEORE_LARGE_BUDS).addTag(largeBudsTag);
-		this.tag(largeBudsTag).add(blockReg.getLargeBud().get().asItem());
+		this.tag(largeBudsTag).add(blockReg.getLargeBud().get().asItem().builtInRegistryHolder().key());
 
 		TagKey<Item> clusterTag = modTag("geore_clusters/" + blockReg.getName());
 		this.tag(GEORE_CLUSTERS).addTag(clusterTag);
-		this.tag(clusterTag).add(blockReg.getCluster().get().asItem());
+		this.tag(clusterTag).add(blockReg.getCluster().get().asItem().builtInRegistryHolder().key());
 
 		TagKey<Item> shardTag = modTag("geore_shards/" + blockReg.getName());
 		this.tag(GEORE_SHARDS).addTag(shardTag);
-		this.tag(shardTag).add(blockReg.getShard().get());
+		this.tag(shardTag).add(blockReg.getShard().get().builtInRegistryHolder().key());
 
 		TagKey<Item> blockTag = modTag("geore_blocks/" + blockReg.getName());
 		this.tag(GEORE_BLOCKS).addTag(blockTag);
-		this.tag(blockTag).add(blockReg.getBlock().get().asItem());
+		this.tag(blockTag).add(blockReg.getBlock().get().asItem().builtInRegistryHolder().key());
 	}
 
 	private static TagKey<Item> modTag(String name) {

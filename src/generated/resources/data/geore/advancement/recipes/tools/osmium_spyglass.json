@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:osmium_spyglass"
+        "recipes": "geore:osmium_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

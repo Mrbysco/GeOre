@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:osmium_block"
+        "recipes": "geore:osmium_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

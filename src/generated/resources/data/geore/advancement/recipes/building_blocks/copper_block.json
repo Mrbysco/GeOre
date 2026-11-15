@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:copper_block"
+        "recipes": "geore:copper_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

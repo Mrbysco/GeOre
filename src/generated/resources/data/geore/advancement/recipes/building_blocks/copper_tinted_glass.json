@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:copper_tinted_glass"
+        "recipes": "geore:copper_tinted_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

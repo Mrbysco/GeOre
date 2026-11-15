@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:coal_block"
+        "recipes": "geore:coal_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

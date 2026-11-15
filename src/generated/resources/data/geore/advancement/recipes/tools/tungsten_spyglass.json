@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:tungsten_spyglass"
+        "recipes": "geore:tungsten_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

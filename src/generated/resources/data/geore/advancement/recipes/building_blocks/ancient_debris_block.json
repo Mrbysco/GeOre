@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:ancient_debris_block"
+        "recipes": "geore:ancient_debris_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

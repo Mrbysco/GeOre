@@ -2,26 +2,27 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
-    id 'net.darkhax.curseforgegradle' version '1.3.32'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.darkhax.curseforgegradle' version '1.3.33'
     id 'com.modrinth.minotaur' version "2.+"
 }
 
-version = "${version}"
-group = "${mod_group}"
 base {
     archivesName = "${mod_archive_name}-${mc_version}"
 }
 
-// Mojang ships Java 21 to end users in 1.20.5+, so your mod should target Java 21.
+// Mojang ships Java 25 to end users in 26.1+, so your mod should target Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     // Specify the version of NeoForge to use.
     version = project.neo_version
 
-    // This line is optional. Access Transformers are automatically detected
-    accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+    // Automatically enable AccessTransformers if the file exists
+    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
 
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
@@ -98,9 +99,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly "mezz.jei:jei-${jei_minecraft}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${jei_minecraft}-neoforge-api:${jei_version}"
-
     localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
 }
 
@@ -111,7 +110,7 @@ jar {
                 "Specification-Vendor"    : "Mrbysco",
                 "Specification-Version"   : "1", // We are version 1 of ourselves
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Version"  : project.version,
                 "Implementation-Vendor"   : "Mrbysco",
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
@@ -121,9 +120,7 @@ jar {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            groupId project.group
-            artifactId base.archivesName.get()
-            version project.version
+            artifactId = base.archivesName.get()
             from components.java
         }
     }
@@ -145,7 +142,7 @@ if (System.getenv().CURSEFORGE_KEY) {
         apiToken = System.getenv().CURSEFORGE_KEY
 
         def mainFile = upload(project.curseforge_id, jar)
-        mainFile.releaseType = 'release'
+        mainFile.releaseType = 'beta'
         mainFile.addModLoader("NeoForge")
         mainFile.addGameVersion("${mc_version}")
         mainFile.addJavaVersion("Java 25")
@@ -163,12 +160,12 @@ if (System.getenv().MODRINTH_KEY) {
     modrinth {
         token = System.getenv().MODRINTH_KEY
         projectId = project.modrinth_id
-        versionType = "release"
+        versionType = "beta"
         versionName = "${mod_name} ${mc_version}"
-        versionNumber = project.version
+        versionNumber = project.version.toString()
         uploadFile = jar
         changelog = file("$project.rootDir/changelog.md").text
-        gameVersions = ["${mc_version}"]
+        gameVersions = [mc_version]
         loaders = ["neoforge"]
 
         dependencies {

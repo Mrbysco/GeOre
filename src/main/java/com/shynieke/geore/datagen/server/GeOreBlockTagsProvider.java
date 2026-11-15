@@ -33,32 +33,39 @@ public class GeOreBlockTagsProvider extends BlockTagsProvider {
 			this.addMineable(reg);
 			this.addCrystalSounds(reg);
 			this.addGeore(reg);
-			this.tag(Tags.Blocks.GLASS_BLOCKS_TINTED).add(reg.getTintedGlass().get());
+			this.tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.block()).add(reg.getTintedGlass().key());
 		}
 		this.tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).addTag(BUDDING_GEORE);
 		this.tag(NON_MOVABLE).addTag(BUDDING_GEORE);
 	}
 
 	private void addMineable(GeOreBlockReg blockReg) {
-		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(blockReg.getCluster().get()).add(blockReg.getSmallBud().get()).add(blockReg.getMediumBud().get()).add(blockReg.getLargeBud().get()).add(blockReg.getBlock().get()).add(blockReg.getBudding().get());
+		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+				blockReg.getCluster().key(),
+				blockReg.getSmallBud().key(),
+				blockReg.getMediumBud().key(),
+				blockReg.getLargeBud().key(),
+				blockReg.getBlock().key(),
+				blockReg.getBudding().key()
+		);
 	}
 
 	private void addCrystalSounds(GeOreBlockReg blockReg) {
-		this.tag(BlockTags.CRYSTAL_SOUND_BLOCKS).add(blockReg.getBlock().get()).add(blockReg.getBudding().get());
+		this.tag(BlockTags.CRYSTAL_SOUND_BLOCKS).add(blockReg.getBlock().key(), blockReg.getBudding().key());
 	}
 
 	private void addGeore(GeOreBlockReg blockReg) {
 		TagKey<Block> budsTag = modTag("buds/" + "geore_" + blockReg.getName());
-		this.tag(budsTag).add(blockReg.getSmallBud().get(), blockReg.getMediumBud().get(), blockReg.getLargeBud().get());
-		this.tag(Tags.Blocks.BUDS).addTag(budsTag);
+		this.tag(budsTag).add(blockReg.getSmallBud().key(), blockReg.getMediumBud().key(), blockReg.getLargeBud().key());
+		this.tag(Tags.BlockItems.BUDS.block()).addTag(budsTag);
 
 		TagKey<Block> clustersTag = modTag("clusters/" + "geore_" + blockReg.getName());
-		this.tag(clustersTag).add(blockReg.getCluster().get());
-		this.tag(Tags.Blocks.CLUSTERS).addTag(clustersTag);
-		this.tag(Tags.Blocks.BUDDING_BLOCKS).add(blockReg.getBudding().get());
-		this.tag(BUDDING_GEORE).add(blockReg.getBudding().get());
+		this.tag(clustersTag).add(blockReg.getCluster().key());
+		this.tag(Tags.BlockItems.CLUSTERS.block()).addTag(clustersTag);
+		this.tag(Tags.BlockItems.BUDDING_BLOCKS.block()).add(blockReg.getBudding().key());
+		this.tag(BUDDING_GEORE).add(blockReg.getBudding().key());
 
 		TagKey<Block> blockTag = modTag("storage_blocks/" + "geore_" + blockReg.getName());
-		this.tag(blockTag).add(blockReg.getBlock().get());
+		this.tag(blockTag).add(blockReg.getBlock().key());
 	}
 }

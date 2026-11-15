@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:emerald_block"
+        "recipes": "geore:emerald_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

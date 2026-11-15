@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:ancient_debris_spyglass"
+        "recipes": "geore:ancient_debris_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

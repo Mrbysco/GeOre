@@ -4,16 +4,13 @@ import com.shynieke.geore.Reference;
 import com.shynieke.geore.datagen.builder.TagSmeltingRecipeBuilder;
 import com.shynieke.geore.registry.GeOreBlockReg;
 import com.shynieke.geore.registry.GeOreRegistry;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.HolderSet;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -21,18 +18,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.NotCondition;
 import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 
-import java.util.concurrent.CompletableFuture;
-
 public class GeOreRecipeProvider extends RecipeProvider {
 
-	public GeOreRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-		super(provider, recipeOutput);
+	public GeOreRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+		super(recipeOutput, advancementOutput);
 	}
 
 	@Override
@@ -150,7 +146,7 @@ public class GeOreRecipeProvider extends RecipeProvider {
 
 		RecipeOutput tagOutput = output.withConditions(new NotCondition(new TagEmptyCondition<>(oreTag)));
 
-		Ingredient outputIngredient = Ingredient.of(tagSet(oreTag));
+		Ingredient outputIngredient = tag(oreTag);
 		TagSmeltingRecipeBuilder.smelting(Ingredient.of(blockReg.getBlock().get()), RecipeCategory.MISC, outputIngredient, xp, 200)
 				.group("geore")
 				.unlockedBy("has_" + blockReg.getName() + "geore_shard", has(blockReg.getShard().get()))
@@ -179,7 +175,7 @@ public class GeOreRecipeProvider extends RecipeProvider {
 	private void smeltToOre(GeOreBlockReg blockReg, float xp, TagKey<Item> oreTag, RecipeOutput output) {
 		RecipeOutput tagOutput = output.withConditions(new NotCondition(new TagEmptyCondition<>(oreTag)));
 
-		Ingredient outputIngredient = Ingredient.of(tagSet(oreTag));
+		Ingredient outputIngredient = tag(oreTag);
 		TagSmeltingRecipeBuilder.smelting(Ingredient.of(blockReg.getShard().get()), RecipeCategory.MISC, outputIngredient, xp, 200)
 				.group("geore")
 				.unlockedBy("has_" + blockReg.getName() + "geore_shard", has(blockReg.getShard().get()))
@@ -188,25 +184,5 @@ public class GeOreRecipeProvider extends RecipeProvider {
 				.group("geore")
 				.unlockedBy("has_" + blockReg.getName() + "geore_shard", has(blockReg.getShard().get()))
 				.save(tagOutput, Reference.modLoc(blockReg.getName() + "_from_blasting_" + blockReg.getShard().getId().getPath()));
-	}
-
-	private HolderSet<Item> tagSet(TagKey<Item> tagKey) {
-		return this.registries.lookupOrThrow(Registries.ITEM).getOrThrow(tagKey);
-	}
-
-	public static class Runner extends RecipeProvider.Runner {
-		public Runner(PackOutput output, CompletableFuture<Provider> completableFuture) {
-			super(output, completableFuture);
-		}
-
-		@Override
-		protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-			return new GeOreRecipeProvider(provider, recipeOutput);
-		}
-
-		@Override
-		public String getName() {
-			return "GeOre Recipes";
-		}
 	}
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:diamond_block"
+        "recipes": "geore:diamond_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

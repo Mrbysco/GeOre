@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:iron_ingot_from_blasting_iron_shard"
+        "recipes": "geore:iron_ingot_from_blasting_iron_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

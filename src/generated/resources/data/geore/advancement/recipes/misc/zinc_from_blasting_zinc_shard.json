@@ -12,7 +12,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:zinc_from_blasting_zinc_shard"
+        "recipes": "geore:zinc_from_blasting_zinc_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

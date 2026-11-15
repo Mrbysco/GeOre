@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:platinum_from_blasting_platinum_shard"
+        "recipes": "geore:platinum_from_blasting_platinum_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

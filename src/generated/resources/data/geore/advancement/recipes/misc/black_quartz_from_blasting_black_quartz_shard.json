@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:black_quartz_from_blasting_black_quartz_shard"
+        "recipes": "geore:black_quartz_from_blasting_black_quartz_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

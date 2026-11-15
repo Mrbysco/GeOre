@@ -9,7 +9,6 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -23,11 +22,9 @@ import net.minecraft.world.level.levelgen.GeodeBlockSettings;
 import net.minecraft.world.level.levelgen.GeodeCrackSettings;
 import net.minecraft.world.level.levelgen.GeodeLayerSettings;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.GeodeConfiguration;
+import net.minecraft.world.level.levelgen.feature.GeodeFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
@@ -41,8 +38,8 @@ public class GeOreFeatureReg {
 
 	protected final Block BLOCK;
 	protected final Block BUDDING;
-	protected final ResourceKey<ConfiguredFeature<?, ?>> GEODE_CONFIGURED_KEY;
-	protected final ResourceKey<PlacedFeature> GEODE_PLACEMENT_KEY;
+	protected final ResourceKey<Feature> GEODE_FEATURE;
+	protected final ResourceKey<PlacedFeature> GEODE_PLACEMENT;
 
 	public String getName() {
 		return NAME;
@@ -53,28 +50,39 @@ public class GeOreFeatureReg {
 		BLOCK = blockReg.getBlock().get();
 		BUDDING = blockReg.getBudding().get();
 
-		GEODE_CONFIGURED_KEY = GeOreConfiguredFeatures.createConfiguredKey(name + "_geode");
-		GEODE_PLACEMENT_KEY = GeOrePlacedFeatures.createPlacedKey(name + "_geode");
+		GEODE_FEATURE = GeOreFeatureSetup.createFeatureKey(name + "_geode");
+		GEODE_PLACEMENT = GeOrePlacedFeatures.createPlacedKey(name + "_geode");
 	}
 
-	public void setupConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context, GeOreBlockReg blockReg) {
-		FeatureUtils.register(context, GEODE_CONFIGURED_KEY, Feature.GEODE, new GeodeConfiguration(
-				new GeodeBlockSettings(BlockStateProvider.simple(Blocks.AIR), SimpleStateProvider.simple(BLOCK),
-						SimpleStateProvider.simple(BUDDING), BlockStateProvider.simple(Blocks.CALCITE),
-						SimpleStateProvider.simple(Blocks.SMOOTH_BASALT),
-						List.of(blockReg.getSmallBud().get().defaultBlockState(), blockReg.getMediumBud().get().defaultBlockState(),
-								blockReg.getLargeBud().get().defaultBlockState(), blockReg.getCluster().get().defaultBlockState()),
-						BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.GEODE_INVALID_BLOCKS),
+	public void setupFeature(BootstrapContext<Feature> context, GeOreBlockReg blockReg) {
+		HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
+		context.register(GEODE_FEATURE, new GeodeFeature(
+				new GeodeBlockSettings(
+						BlockStateProvider.holderOf(Blocks.AIR),
+						BlockStateProvider.holderOf(BLOCK),
+						BlockStateProvider.holderOf(BUDDING),
+						BlockStateProvider.holderOf(Blocks.CALCITE),
+						BlockStateProvider.holderOf(Blocks.SMOOTH_BASALT),
+						List.of(
+								blockReg.getSmallBud().get().defaultBlockState(),
+								blockReg.getMediumBud().get().defaultBlockState(),
+								blockReg.getLargeBud().get().defaultBlockState(),
+								blockReg.getCluster().get().defaultBlockState()
+						),
+						blocks.getOrThrow(BlockTags.FEATURES_CANNOT_REPLACE),
+						blocks.getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)),
 				new GeodeLayerSettings(1.7D, 2.2D, 3.2D, 4.2D),
-				new GeodeCrackSettings(0.95D, 2.0D, 2), 0.35D, 0.083D, true,
+				new GeodeCrackSettings(0.95D, 2.0D, 2),
+				0.35D, 0.083D, true,
 				UniformInt.of(4, 6), UniformInt.of(3, 4),
-				UniformInt.of(1, 2), -16, 16, 0.05D, 1));
+				UniformInt.of(1, 2), -16, 16, 0.05D, 1)
+		);
 	}
 
 	public void setupPlaced(BootstrapContext<PlacedFeature> context, int rarity, int aboveBottom, int absolute) {
-		HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
-		Holder<ConfiguredFeature<?, ?>> geodeHolder = holdergetter.getOrThrow(GEODE_CONFIGURED_KEY);
-		PlacementUtils.register(context, GEODE_PLACEMENT_KEY, geodeHolder,
+		HolderGetter<Feature> featureGetter = context.lookup(Registries.FEATURE);
+		Holder<Feature> geodeHolder = featureGetter.getOrThrow(GEODE_FEATURE);
+		PlacementUtils.register(context, GEODE_PLACEMENT, geodeHolder,
 				new ConfigurableRarityFilter(NAME, rarity), InSquarePlacement.spread(),
 				HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(aboveBottom), VerticalAnchor.absolute(absolute)), BiomeFilter.biome());
 	}
@@ -85,7 +93,7 @@ public class GeOreFeatureReg {
 
 		final AddConfigFeatureBiomeModifier addGeore = new AddConfigFeatureBiomeModifier(
 				biomeHolderGetter.getOrThrow(tag),
-				HolderSet.direct(placedHolderGetter.getOrThrow(GEODE_PLACEMENT_KEY)),
+				HolderSet.direct(placedHolderGetter.getOrThrow(GEODE_PLACEMENT)),
 				Decoration.LOCAL_MODIFICATIONS, configName);
 
 		context.register(GeOreBiomeModifiers.createModifierKey(configName + "_geode"), addGeore);

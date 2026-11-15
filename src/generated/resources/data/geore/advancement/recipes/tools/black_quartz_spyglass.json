@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:black_quartz_spyglass"
+        "recipes": "geore:black_quartz_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:lead_from_smelting_lead_shard"
+        "recipes": "geore:lead_from_smelting_lead_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

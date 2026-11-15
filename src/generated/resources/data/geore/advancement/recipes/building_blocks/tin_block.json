@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:tin_block"
+        "recipes": "geore:tin_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

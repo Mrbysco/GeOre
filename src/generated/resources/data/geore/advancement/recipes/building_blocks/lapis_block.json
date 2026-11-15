@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:lapis_block"
+        "recipes": "geore:lapis_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

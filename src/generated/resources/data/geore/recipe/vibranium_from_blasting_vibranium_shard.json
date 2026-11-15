@@ -9,7 +9,6 @@
     }
   ],
   "type": "geore:blasting",
-  "category": "misc",
   "cookingtime": 100,
   "experience": 0.7,
   "group": "geore",

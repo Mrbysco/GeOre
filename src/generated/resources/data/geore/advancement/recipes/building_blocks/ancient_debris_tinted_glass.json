@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:ancient_debris_tinted_glass"
+        "recipes": "geore:ancient_debris_tinted_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

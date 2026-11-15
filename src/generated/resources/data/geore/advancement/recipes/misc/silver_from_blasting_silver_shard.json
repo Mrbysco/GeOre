@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:silver_from_blasting_silver_shard"
+        "recipes": "geore:silver_from_blasting_silver_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:osmium_from_smelting_osmium_shard"
+        "recipes": "geore:osmium_from_smelting_osmium_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:aluminum_block"
+        "recipes": "geore:aluminum_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

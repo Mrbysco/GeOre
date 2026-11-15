@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:sapphire_spyglass"
+        "recipes": "geore:sapphire_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

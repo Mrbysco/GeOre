@@ -12,7 +12,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:tungsten_from_blasting_tungsten_shard"
+        "recipes": "geore:tungsten_from_blasting_tungsten_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

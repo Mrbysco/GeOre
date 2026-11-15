@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:coal_spyglass"
+        "recipes": "geore:coal_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

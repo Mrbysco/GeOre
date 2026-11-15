@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:silver_block"
+        "recipes": "geore:silver_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

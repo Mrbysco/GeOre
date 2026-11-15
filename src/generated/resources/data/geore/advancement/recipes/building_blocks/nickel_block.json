@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:nickel_block"
+        "recipes": "geore:nickel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

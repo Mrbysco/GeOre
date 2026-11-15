@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:unobtainium_block"
+        "recipes": "geore:unobtainium_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

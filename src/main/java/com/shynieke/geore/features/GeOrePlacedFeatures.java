@@ -8,7 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -17,7 +17,7 @@ public class GeOrePlacedFeatures {
 	public static final ResourceKey<PlacedFeature> ANCIENT_DEBRIS_PLACEMENT_KEY = createPlacedKey("budding_ancient_debris");
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> holdergetter = context.lookup(Registries.FEATURE);
 		GeOreFeatures.COAL_GEORE.setupPlaced(context, 60, 6, 30);
 		GeOreFeatures.COPPER_GEORE.setupPlaced(context, 90, 6, 30);
 		GeOreFeatures.DIAMOND_GEORE.setupPlaced(context, 330, 6, 30);
@@ -48,7 +48,7 @@ public class GeOrePlacedFeatures {
 		GeOreFeatures.VIBRANIUM_GEORE.setupPlaced(context, 400, 6, 30);
 		GeOreFeatures.UNOBTAINIUM_GEORE.setupPlaced(context, 400, 6, 30);
 
-		Holder<ConfiguredFeature<?, ?>> buddingAncientDebris = holdergetter.getOrThrow(GeOreConfiguredFeatures.ANCIENT_DEBRIS_CONFIGURED_KEY);
+		Holder<Feature> buddingAncientDebris = holdergetter.getOrThrow(GeOreFeatureSetup.BUDDING_ANCIENT_DEBRIS);
 		PlacementUtils.register(context, ANCIENT_DEBRIS_PLACEMENT_KEY, buddingAncientDebris,
 				InSquarePlacement.spread(), PlacementUtils.RANGE_8_8, BiomeFilter.biome(), new ConfigurableRarityFilter("ancient_debris", 3));
 

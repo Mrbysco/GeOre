@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:torch_from_coal_shard"
+        "recipes": "geore:torch_from_coal_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

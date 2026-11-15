@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:redstone_from_blasting_redstone_shard"
+        "recipes": "geore:redstone_from_blasting_redstone_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

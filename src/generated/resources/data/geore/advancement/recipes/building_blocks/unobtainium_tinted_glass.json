@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:unobtainium_tinted_glass"
+        "recipes": "geore:unobtainium_tinted_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

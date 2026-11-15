@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:unobtainium_spyglass"
+        "recipes": "geore:unobtainium_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:monazite_from_smelting_monazite_shard"
+        "recipes": "geore:monazite_from_smelting_monazite_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

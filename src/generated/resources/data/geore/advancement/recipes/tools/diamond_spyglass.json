@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:diamond_spyglass"
+        "recipes": "geore:diamond_spyglass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

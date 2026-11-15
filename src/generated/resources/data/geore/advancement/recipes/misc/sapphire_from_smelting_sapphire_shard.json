@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "geore:sapphire_from_smelting_sapphire_shard"
+        "recipes": "geore:sapphire_from_smelting_sapphire_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
