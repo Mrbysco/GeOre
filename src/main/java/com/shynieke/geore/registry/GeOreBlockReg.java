@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.AmethystBlock;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TintedGlassBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -76,32 +76,32 @@ public class GeOreBlockReg {
 
 	public GeOreBlockReg(String name, MapColor color, Function<Item.Properties, ? extends Item> customShard, int spyglassHex) {
 		this.name = name;
-		block = GeOreRegistry.BLOCKS.registerBlock(name + "_block", AmethystBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(color).strength(1.5F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops());
+		block = GeOreRegistry.BLOCKS.registerBlock(name + "_block", AmethystBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(color).strength(1.5F).sound(BlockSoundSets.AMETHYST_BLOCK).requiresCorrectToolForDrops());
 		GeOreRegistry.ITEMS.registerItem(getBlock().getId().getPath(), (properties) -> new BlockItem(getBlock().get(), properties.useBlockDescriptionPrefix()));
 
 		large_bud = GeOreRegistry.BLOCKS.registerBlock("large_" + name + "_bud", (properties) -> new AmethystClusterBlock(5.0F, 10.0F, properties),
-				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.LARGE_AMETHYST_BUD).mapColor(color).noOcclusion().randomTicks().sound(SoundType.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 4));
+				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.LARGE_AMETHYST_BUD).mapColor(color).noOcclusion().randomTicks().sound(BlockSoundSets.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 4));
 		GeOreRegistry.ITEMS.registerItem(getLargeBud().getId().getPath(), (properties) -> new BlockItem(getLargeBud().get(), properties.useBlockDescriptionPrefix()));
 
 		medium_bud = GeOreRegistry.BLOCKS.registerBlock("medium_" + name + "_bud", (properties) -> new AmethystClusterBlock(4.0F, 10.0F, properties),
-				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.MEDIUM_AMETHYST_BUD).mapColor(color).noOcclusion().randomTicks().sound(SoundType.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 2));
+				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.MEDIUM_AMETHYST_BUD).mapColor(color).noOcclusion().randomTicks().sound(BlockSoundSets.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 2));
 		GeOreRegistry.ITEMS.registerItem(getMediumBud().getId().getPath(), (properties) -> new BlockItem(getMediumBud().get(), properties.useBlockDescriptionPrefix()));
 
 		small_bud = GeOreRegistry.BLOCKS.registerBlock("small_" + name + "_bud", (properties) -> new AmethystClusterBlock(3.0F, 8.0F, properties),
-				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMALL_AMETHYST_BUD).mapColor(color).noOcclusion().randomTicks().sound(SoundType.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 1));
+				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMALL_AMETHYST_BUD).mapColor(color).noOcclusion().randomTicks().sound(BlockSoundSets.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 1));
 		GeOreRegistry.ITEMS.registerItem(getSmallBud().getId().getPath(), (properties) -> new BlockItem(getSmallBud().get(), properties.useBlockDescriptionPrefix()));
 
 		cluster = GeOreRegistry.BLOCKS.registerBlock(name + "_cluster", (properties) -> new AmethystClusterBlock(7.0F, 10.0F, properties),
-				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).mapColor(color).noOcclusion().randomTicks().sound(SoundType.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 5));
+				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).mapColor(color).noOcclusion().randomTicks().sound(BlockSoundSets.AMETHYST_CLUSTER).strength(1.5F).lightLevel((state) -> 5));
 		GeOreRegistry.ITEMS.registerItem(getCluster().getId().getPath(), (properties) -> new BlockItem(getCluster().get(), properties.useBlockDescriptionPrefix()));
 
 		budding = GeOreRegistry.BLOCKS.registerBlock("budding_" + name, (properties) ->
 						new BuddingGeoreBlock(properties, getSmallBud(), getMediumBud(), getLargeBud(), getCluster(), name),
-				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.BUDDING_AMETHYST).mapColor(color).randomTicks().strength(1.5F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops());
+				() -> BlockBehaviour.Properties.ofFullCopy(Blocks.BUDDING_AMETHYST).mapColor(color).randomTicks().strength(1.5F).sound(BlockSoundSets.AMETHYST_BLOCK).requiresCorrectToolForDrops());
 		GeOreRegistry.ITEMS.registerItem(getBudding().getId().getPath(), (properties) -> new BlockItem(getBudding().get(), properties.useBlockDescriptionPrefix()));
 
 		tinted_glass = GeOreRegistry.BLOCKS.registerBlock(name + "_tinted_glass", TintedGlassBlock::new, () ->
-				BlockBehaviour.Properties.ofFullCopy(Blocks.TINTED_GLASS).mapColor(color).strength(0.3F).sound(SoundType.GLASS).noOcclusion());
+				BlockBehaviour.Properties.ofFullCopy(Blocks.TINTED_GLASS).mapColor(color).strength(0.3F).sound(BlockSoundSets.GLASS).noOcclusion());
 		GeOreRegistry.ITEMS.registerItem(getTintedGlass().getId().getPath(), (properties) -> new BlockItem(getTintedGlass().get(), properties.useBlockDescriptionPrefix()));
 
 		shard = GeOreRegistry.ITEMS.registerItem(name + "_shard", customShard);

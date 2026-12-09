@@ -2,7 +2,7 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'net.darkhax.curseforgegradle' version '1.3.33'
     id 'com.modrinth.minotaur' version "2.+"
 }
