@@ -23,7 +23,7 @@ side="BOTH"
 [[dependencies.geore]]
 modId="neoforge"
 type="REQUIRED"
-versionRange="[26.4.0.0-beta,)"
+versionRange="[26.4.0.9-beta,)"
 ordering="NONE"
 side="BOTH"
 [[mixins]]

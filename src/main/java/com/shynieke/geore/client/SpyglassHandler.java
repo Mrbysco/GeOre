@@ -8,10 +8,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 
 public class SpyglassHandler {
-	public static void registerGuiLayer(RegisterGuiLayersEvent event) {
+	public static void registerGuiLayer(RegisterHudLayersEvent event) {
 		event.registerBelowAll(Reference.modLoc("geore_spyglass"), SpyglassHandler::drawSpyglass);
 	}
 
