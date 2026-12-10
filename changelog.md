@@ -1,1 +1,1 @@
-* Update to 26.4
+* Update NeoForge support to `26.4.0.9-beta`
