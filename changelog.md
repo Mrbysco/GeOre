@@ -1,1 +1,1 @@
-* Update to 26.3
+* Fix the item models for the budding and cluster GeOre blocks
