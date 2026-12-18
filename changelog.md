@@ -1,1 +1,1 @@
-* Update NeoForge support to `26.4.0.9-beta`
+* Fix the item models for the budding and cluster GeOre blocks
