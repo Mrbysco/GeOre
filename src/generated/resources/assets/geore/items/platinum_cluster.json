@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/platinum_cluster"
+    "model": "geore:block/platinum_cluster_item"
   }
 }

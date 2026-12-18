@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/small_zinc_bud"
+    "model": "geore:block/small_zinc_bud_item"
   }
 }

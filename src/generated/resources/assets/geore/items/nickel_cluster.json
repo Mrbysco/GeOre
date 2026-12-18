@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/nickel_cluster"
+    "model": "geore:block/nickel_cluster_item"
   }
 }

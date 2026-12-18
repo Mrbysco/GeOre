@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/zinc_cluster"
+    "model": "geore:block/zinc_cluster_item"
   }
 }

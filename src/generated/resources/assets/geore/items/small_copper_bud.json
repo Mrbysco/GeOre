@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/small_copper_bud"
+    "model": "geore:block/small_copper_bud_item"
   }
 }
