@@ -16,6 +16,7 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
@@ -44,10 +45,10 @@ public class GeOreModelProvider extends ModelProvider {
 		blockModels.createTrivialCube(blockReg.getBudding().get());
 		blockModels.createTrivialBlock(blockReg.getTintedGlass().get(), TRANSLUCENT_CUBE);
 
-		createAmethystCluster(blockModels, blockReg.getCluster().get());
-		createAmethystCluster(blockModels, blockReg.getSmallBud().get());
-		createAmethystCluster(blockModels, blockReg.getMediumBud().get());
-		createAmethystCluster(blockModels, blockReg.getLargeBud().get());
+		createAmethystCluster(blockModels, blockReg.getCluster().get(), CLUSTER);
+		createAmethystCluster(blockModels, blockReg.getSmallBud().get(), SMALL_BUD);
+		createAmethystCluster(blockModels, blockReg.getMediumBud().get(), MEDIUM_BUD);
+		createAmethystCluster(blockModels, blockReg.getLargeBud().get(), LARGE_BUD);
 	}
 
 	public static final TextureSlot SPYGLASS = TextureSlot.create("spyglass");
@@ -68,8 +69,15 @@ public class GeOreModelProvider extends ModelProvider {
 		return new Material(id.withPrefix("item/").withSuffix("_model"));
 	}
 
-	public void createAmethystCluster(BlockModelGenerators blockModels, Block amethystBlock) {
+	public static final ModelTemplate CLUSTER = ModelTemplates.createItem("amethyst_cluster", TextureSlot.LAYER0);
+	public static final ModelTemplate SMALL_BUD = ModelTemplates.createItem("small_amethyst_bud", TextureSlot.LAYER0);
+	public static final ModelTemplate MEDIUM_BUD = ModelTemplates.createItem("medium_amethyst_bud", TextureSlot.LAYER0);
+	public static final ModelTemplate LARGE_BUD = ModelTemplates.createItem("large_amethyst_bud", TextureSlot.LAYER0);
+
+	public void createAmethystCluster(BlockModelGenerators blockModels, Block amethystBlock, ModelTemplate itemTemplate) {
 		MultiVariant multivariant = BlockModelGenerators.plainVariant(ModelTemplates.CROSS.create(amethystBlock, TextureMapping.cross(amethystBlock), blockModels.modelOutput));
 		blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(amethystBlock, multivariant).with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING));
+
+		blockModels.registerSimpleItemModel(amethystBlock, itemTemplate.createWithSuffix(amethystBlock, "_item", TextureMapping.layer0(amethystBlock), blockModels.modelOutput));
 	}
 }
