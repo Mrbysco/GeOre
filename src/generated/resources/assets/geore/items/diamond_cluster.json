@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/diamond_cluster"
+    "model": "geore:block/diamond_cluster_item"
   }
 }

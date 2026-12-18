@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/emerald_cluster"
+    "model": "geore:block/emerald_cluster_item"
   }
 }

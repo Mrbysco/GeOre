@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/aluminum_cluster"
+    "model": "geore:block/aluminum_cluster_item"
   }
 }
