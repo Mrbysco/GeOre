@@ -1,6 +1,5 @@
 package com.shynieke.geore.datagen.client;
 
-import com.shynieke.geore.Reference;
 import com.shynieke.geore.registry.GeOreBlockReg;
 import com.shynieke.geore.registry.GeOreRegistry;
 import net.minecraft.data.PackOutput;
@@ -10,7 +9,7 @@ import java.util.Locale;
 
 public class GeOreLanguageProvider extends LanguageProvider {
 	public GeOreLanguageProvider(PackOutput packOutput) {
-		super(packOutput, Reference.MOD_ID, "en_us");
+		super(packOutput, "en_us");
 	}
 
 	@Override

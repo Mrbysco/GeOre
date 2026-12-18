@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class GeOreItemTagsProvider extends ItemTagsProvider {
 	public GeOreItemTagsProvider(PackOutput packOutput, CompletableFuture<Provider> lookupProvider) {
-		super(packOutput, lookupProvider, Reference.MOD_ID);
+		super(packOutput, lookupProvider);
 	}
 
 	public static final TagKey<Item> GEORE_BUDDING = modTag("geore_budding");

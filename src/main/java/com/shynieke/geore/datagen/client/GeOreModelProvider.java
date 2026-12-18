@@ -1,6 +1,5 @@
 package com.shynieke.geore.datagen.client;
 
-import com.shynieke.geore.Reference;
 import com.shynieke.geore.registry.GeOreBlockReg;
 import com.shynieke.geore.registry.GeOreRegistry;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -24,7 +23,7 @@ import net.minecraft.world.level.block.Block;
 
 public class GeOreModelProvider extends ModelProvider {
 	public GeOreModelProvider(PackOutput packOutput) {
-		super(packOutput, Reference.MOD_ID);
+		super(packOutput);
 	}
 
 	@Override
@@ -44,10 +43,10 @@ public class GeOreModelProvider extends ModelProvider {
 		blockModels.createTrivialCube(blockReg.getBudding().get());
 		blockModels.createTrivialBlock(blockReg.getTintedGlass().get(), TRANSLUCENT_CUBE);
 
-		createAmethystCluster(blockModels, blockReg.getCluster().get());
-		createAmethystCluster(blockModels, blockReg.getSmallBud().get());
-		createAmethystCluster(blockModels, blockReg.getMediumBud().get());
-		createAmethystCluster(blockModels, blockReg.getLargeBud().get());
+		blockModels.createCrystalCluster(blockReg.getCluster().get());
+		blockModels.createCrystalCluster(blockReg.getSmallBud().get());
+		blockModels.createCrystalCluster(blockReg.getMediumBud().get());
+		blockModels.createCrystalCluster(blockReg.getLargeBud().get());
 	}
 
 	public static final TextureSlot SPYGLASS = TextureSlot.create("spyglass");
@@ -66,10 +65,5 @@ public class GeOreModelProvider extends ModelProvider {
 	public static Material getSpyglassModelTexture(Item block) {
 		Identifier id = BuiltInRegistries.ITEM.getKey(block);
 		return new Material(id.withPrefix("item/").withSuffix("_model"));
-	}
-
-	public void createAmethystCluster(BlockModelGenerators blockModels, Block amethystBlock) {
-		MultiVariant multivariant = BlockModelGenerators.plainVariant(ModelTemplates.CROSS.create(amethystBlock, TextureMapping.cross(amethystBlock), blockModels.modelOutput));
-		blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(amethystBlock, multivariant).with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING));
 	}
 }

@@ -32,12 +32,12 @@ public class GeOreDatagen {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(GeOreBlockTagsProvider::new);
-		event.createProvider(GeOreItemTagsProvider::new);
-		event.createProvider(GeOreBiomeTagsProvider::new);
+		event.addProvider(GeOreBlockTagsProvider::new);
+		event.addProvider(GeOreItemTagsProvider::new);
+		event.addProvider(GeOreBiomeTagsProvider::new);
 
-		event.createProvider(GeOreLanguageProvider::new);
-		event.createProvider(GeOreModelProvider::new);
+		event.addProvider(GeOreLanguageProvider::new);
+		event.addProvider(GeOreModelProvider::new);
 
 	}
 }

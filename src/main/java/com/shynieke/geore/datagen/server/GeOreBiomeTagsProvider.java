@@ -1,6 +1,5 @@
 package com.shynieke.geore.datagen.server;
 
-import com.shynieke.geore.Reference;
 import com.shynieke.geore.datagen.GeOreBiomeModifiers;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -11,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class GeOreBiomeTagsProvider extends BiomeTagsProvider {
 	public GeOreBiomeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-		super(output, provider, Reference.MOD_ID);
+		super(output, provider);
 	}
 
 	@Override
