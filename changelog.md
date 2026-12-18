@@ -1,1 +1,1 @@
-* Added config for GeOre growth speed and generation rate config option (Courtesy of [Fiverka21](https://github.com/Mrbysco/GeOre/pull/31))
+* Fix the item models for the budding and cluster GeOre blocks
