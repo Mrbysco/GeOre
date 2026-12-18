@@ -43,10 +43,10 @@ public class GeOreModelProvider extends ModelProvider {
 		blockModels.createTrivialCube(blockReg.getBudding().get());
 		blockModels.createTrivialBlock(blockReg.getTintedGlass().get(), TRANSLUCENT_CUBE);
 
-		blockModels.createCrystalCluster(blockReg.getCluster().get());
-		blockModels.createCrystalCluster(blockReg.getSmallBud().get());
-		blockModels.createCrystalCluster(blockReg.getMediumBud().get());
-		blockModels.createCrystalCluster(blockReg.getLargeBud().get());
+		createAmethystCluster(blockModels, blockReg.getCluster().get(), CLUSTER);
+		createAmethystCluster(blockModels, blockReg.getSmallBud().get(), SMALL_BUD);
+		createAmethystCluster(blockModels, blockReg.getMediumBud().get(), MEDIUM_BUD);
+		createAmethystCluster(blockModels, blockReg.getLargeBud().get(), LARGE_BUD);
 	}
 
 	public static final TextureSlot SPYGLASS = TextureSlot.create("spyglass");
@@ -65,5 +65,15 @@ public class GeOreModelProvider extends ModelProvider {
 	public static Material getSpyglassModelTexture(Item block) {
 		Identifier id = BuiltInRegistries.ITEM.getKey(block);
 		return new Material(id.withPrefix("item/").withSuffix("_model"));
+	}
+
+	public static final ModelTemplate CLUSTER = ModelTemplates.createItem("amethyst_cluster", TextureSlot.LAYER0);
+	public static final ModelTemplate SMALL_BUD = ModelTemplates.createItem("small_amethyst_bud", TextureSlot.LAYER0);
+	public static final ModelTemplate MEDIUM_BUD = ModelTemplates.createItem("medium_amethyst_bud", TextureSlot.LAYER0);
+	public static final ModelTemplate LARGE_BUD = ModelTemplates.createItem("large_amethyst_bud", TextureSlot.LAYER0);
+
+	public void createAmethystCluster(BlockModelGenerators blockModels, Block amethystBlock, ModelTemplate itemTemplate) {
+		blockModels.createCrystalCluster(amethystBlock);
+		blockModels.registerSimpleItemModel(amethystBlock, itemTemplate.createWithSuffix(amethystBlock, "_item", TextureMapping.layer0(amethystBlock), blockModels.modelOutput));
 	}
 }
