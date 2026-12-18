@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/medium_uraninite_bud"
+    "model": "geore:block/medium_uraninite_bud_item"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/black_quartz_cluster"
+    "model": "geore:block/black_quartz_cluster_item"
   }
 }

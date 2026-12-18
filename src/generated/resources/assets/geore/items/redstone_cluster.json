@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "geore:block/redstone_cluster"
+    "model": "geore:block/redstone_cluster_item"
   }
 }
